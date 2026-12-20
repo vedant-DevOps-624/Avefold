@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Vedant Patil | Portfolio</title>
+  <script>
+    // Set the theme before painting. A blocked storage API should not prevent rendering.
+    try {
+      const saved = localStorage.getItem('vedant-profile-theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+    } catch (_) { /* Follow the system preference. */ }
+    if (!document.documentElement.dataset.theme) {
+      document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #d6d9cf;
+      --page-background: linear-gradient(135deg, #e9aeb2 0%, #d9d5c8 48%, #a7e3d5 100%);
+      --surface: #ffffff;
+      --glass-surface: rgba(255, 255, 255, .72);
+      --glass-border: rgba(255, 255, 255, .9);
+      --glass-blur: blur(10px);
+      --ink: #242c34;
+      --muted: #49545b;
+      --line: #c9d3d0;
+      --blue: #875367;
+      --on-blue: #ffffff;
+      --blue-soft: #f3dce3;
+      --violet: #57538a;
+      --violet-soft: #e5e0f4;
+      --project-blue: #e2f1eb;
+      --project-violet: #f2e6ed;
+      --glass-project-blue: rgba(226, 241, 235, .78);
+      --glass-project-violet: rgba(242, 230, 237, .78);
+      --hero-glass: rgba(255, 255, 255, .30);
+      --hero-border: rgba(255, 255, 255, .55);
+      --shadow: 0 12px 32px rgba(42, 47, 56, .12);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #17191d;
+      --page-background: linear-gradient(135deg, #17191d 0%, #282b31 50%, #1b1e23 100%);
+      --surface: #24272d;
+      --glass-surface: rgba(36, 39, 45, .86);
+      --glass-border: rgba(193, 198, 209, .22);
+      --glass-blur: blur(10px);
+      --ink: #f0f1f3;
+      --muted: #c1c5cd;
+      --line: #41454e;
+      --blue: #c7ced9;
+      --on-blue: #22262d;
+      --blue-soft: #363b44;
+      --violet: #d0ced8;
+      --violet-soft: #393942;
+      --project-blue: #292e36;
+      --project-violet: #2e2e36;
+      --glass-project-blue: rgba(41, 46, 54, .86);
+      --glass-project-violet: rgba(46, 46, 54, .86);
+      --shadow: 0 12px 32px rgba(0, 0, 0, .18);
+      --hero-glass: rgba(36, 39, 45, .78);
+      --hero-border: rgba(193, 198, 209, .22);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--page-background, var(--page));
+      background-attachment: fixed;
+      color: var(--ink);
+      font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .page {
+      width: min(88%, 1120px);
+      margin: 0 auto;
+      padding: 5vh 0 56px;
+    }
+    .actions, .experience-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 9px 15px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--blue); }
+    button:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+    .icon {
+      width: 19px;
+      height: 19px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .theme-toggle[aria-pressed="false"] .sun-icon,
+    .theme-toggle[aria-pressed="true"] .moon-icon { display: none; }
+    .profile {
+      padding: clamp(22px, 4vw, 38px);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--blue);
+      border-radius: 15px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1 {
+      font-size: clamp(2rem, 5vw, 2.9rem);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+    }
+    .role { margin-top: 6px; color: var(--muted); font-size: 1.12rem; font-weight: 550; }
+    .details { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; font-size: .875rem; }
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-top: 14px;
+    }
+    .contact-links a {
+      color: var(--blue);
+      font-size: .94rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+    }
+    .contact-links a:hover { text-decoration-thickness: 2px; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+    .level, .availability, .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .level { color: var(--violet); background: var(--violet-soft); }
+    .availability { gap: 7px; color: var(--blue); background: var(--blue-soft); }
+    .availability::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      flex: none;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .profile-section { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .profile-section h2 { margin-bottom: 8px; font-size: 1rem; }
+    .intro, .project-description, .experience p, .experience li { color: var(--muted); }
+    .intro { max-width: 74ch; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 10px 0 0; list-style: none; }
+    .tag { background: var(--blue-soft); color: var(--blue); font-size: .82rem; }
+    .actions { justify-content: flex-start; flex-wrap: wrap; margin-top: 22px; gap: 10px 14px; }
+    .copy-button { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
+    .copy-button:hover { border-color: var(--ink); }
+    .feedback { color: var(--blue); font-size: .9rem; font-weight: 600; }
+    textarea {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      resize: vertical;
+    }
+    [hidden] { display: none !important; }
+    .portfolio-section { margin-top: 30px; }
+    .section-title { margin-bottom: 13px; font-size: 1.4rem; letter-spacing: -.03em; line-height: 1.3; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .project {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--blue);
+      border-radius: 12px;
+      background: var(--project-blue);
+    }
+    .project:nth-child(2) { border-top-color: var(--violet); background: var(--project-violet); }
+    .project h3, .experience h3 { font-size: 1.08rem; line-height: 1.4; letter-spacing: -.02em; }
+    .project-description { margin-top: 6px; font-size: .94rem; }
+    .project .tags { margin-top: 14px; }
+    .project:nth-child(2) .tag { background: var(--violet-soft); color: var(--violet); }
+    .experience {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .experience-heading { align-items: baseline; flex-wrap: wrap; gap: 6px 14px; }
+    .duration { color: var(--violet); background: var(--violet-soft); font-size: .82rem; }
+    .experience ul { padding-left: 20px; margin: 10px 0 0; }
+    .experience li + li { margin-top: 3px; }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      min-height: 90vh;
+      min-height: 90svh;
+      padding: clamp(22px, 4vw, 54px);
+      border: 1px solid var(--hero-border);
+      border-radius: 20px;
+      background: var(--hero-glass);
+      backdrop-filter: var(--glass-blur);
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+    .hero-header { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 2; }
+    .hero-controls { display: flex; align-items: center; gap: 10px; }
+    .quick-theme-toggle {
+      min-height: 42px;
+      border-color: var(--hero-border);
+      border-radius: 999px;
+      background: var(--glass-surface);
+    }
+    .hero-mark {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--violet-soft);
+      color: var(--violet);
+      font-size: .7rem;
+      font-weight: 700;
+    }
+    .hero-menu { position: relative; }
+    .hero-menu summary {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--hero-border);
+      border-radius: 50%;
+      background: var(--glass-surface);
+      color: var(--blue);
+      cursor: pointer;
+      list-style: none;
+    }
+    .hero-menu summary::-webkit-details-marker { display: none; }
+    .hero-menu summary:focus-visible, .hero-link:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+    .menu-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      display: grid;
+      gap: 8px;
+      min-width: 170px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .menu-panel a { color: var(--ink); padding: 5px 8px; }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: clamp(20px, 5vw, 80px);
+      padding: 24px 0;
+    }
+    .hero-intro { padding-left: clamp(0px, 1vw, 16px); }
+    .greeting { color: var(--muted); font-size: .95rem; margin-bottom: 5px; }
+    .hero h1 { font-size: clamp(2.2rem, 4.5vw, 4.1rem); }
+    .hero .role { font-size: clamp(1rem, 1.6vw, 1.3rem); }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .hero-link {
+      padding: 9px 18px;
+      border: 1px solid var(--hero-border);
+      border-radius: 999px;
+      background: var(--glass-surface);
+      color: var(--blue);
+      font-size: .9rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .hero-link:hover { border-color: var(--blue); }
+    .hero-portrait {
+      justify-self: center;
+      width: min(100%, clamp(180px, 27vw, 350px));
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+      object-position: center 42%;
+      border: 4px solid var(--hero-border);
+      border-radius: 50%;
+    }
+    .hero-dot { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(2px); }
+    .dot-purple { width: 15px; height: 15px; top: 8%; left: 6%; background: #a79ad9; }
+    .dot-pink { width: 32px; height: 32px; top: 44%; left: 47%; background: #df8eaa; }
+    .dot-white { width: 46px; height: 46px; top: 40%; right: -3%; background: rgba(255,255,255,.58); }
+    .dot-gold { width: 20px; height: 20px; bottom: 10%; left: -2%; background: #e9b64f; }
+    :root[data-theme="dark"] .hero-dot { opacity: .4; }
+    @media (max-width: 640px) {
+      .hero { min-height: 0; padding: 18px; }
+      .hero-content { grid-template-columns: 1fr; gap: 24px; padding: 32px 0 20px; }
+      .hero-portrait { grid-row: 1; width: min(48vw, 210px); }
+      .hero-intro { text-align: center; padding: 0; }
+      .hero-links { justify-content: center; }
+      .dot-pink, .dot-white, .dot-gold { display: none; }
+      .dot-purple { top: 19%; }
+    }
+    /* Solid surfaces remain available in browsers without backdrop filtering. */
+    @supports (backdrop-filter: blur(1px)) {
+      .profile, .experience {
+        background: var(--glass-surface);
+        backdrop-filter: var(--glass-blur);
+      }
+      .profile, .experience, .project { border-color: var(--glass-border); }
+      .profile { border-top-color: var(--blue); }
+      .project {
+        background: var(--glass-project-blue);
+        backdrop-filter: var(--glass-blur);
+        border-top-color: var(--blue);
+      }
+      .project:nth-child(2) {
+        background: var(--glass-project-violet);
+        border-top-color: var(--violet);
+      }
+    }
+    @media (max-width: 640px) {
+      .page { width: calc(100% - 28px); padding-top: 16px; }
+      .role { font-size: 1rem; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project, .experience { padding: 16px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      body, .profile, .project, .experience, button, .tag, textarea {
+        transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+      }
+      .project:hover { border-color: var(--blue); }
+      .project:nth-child(2):hover { border-color: var(--violet); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main>
+      <section class="hero" aria-labelledby="profile-name">
+        <span class="hero-dot dot-purple" aria-hidden="true"></span>
+        <span class="hero-dot dot-pink" aria-hidden="true"></span>
+        <span class="hero-dot dot-white" aria-hidden="true"></span>
+        <span class="hero-dot dot-gold" aria-hidden="true"></span>
+        <header class="hero-header">
+          <span class="hero-mark" aria-hidden="true">VP</span>
+          <div class="hero-controls">
+          <button class="theme-toggle quick-theme-toggle" id="quick-theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+            <svg class="icon moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/>
+            </svg>
+            <svg class="icon sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/>
+            </svg>
+            Dark mode
+          </button>
+          <details class="hero-menu">
+            <summary aria-label="Open portfolio menu">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16"/>
+              </svg>
+            </summary>
+            <nav class="menu-panel" aria-label="Portfolio navigation">
+              <a href="#about">About</a>
+              <a href="#projects">Projects</a>
+              <a href="#experience">Experience</a>
+              <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+                <svg class="icon moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/>
+                </svg>
+                <svg class="icon sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/>
+                </svg>
+                Dark mode
+              </button>
+            </nav>
+          </details>
+          </div>
+        </header>
+        <div class="hero-content">
+          <div class="hero-intro">
+            <p class="greeting">Hello, I'm</p>
+            <h1 id="profile-name">Vedant Patil</h1>
+            <p class="role" id="profile-role">Aspiring Cloud &amp; Cybersecurity Engineer</p>
+            <div class="hero-links">
+              <a class="hero-link" href="#about">More About Me</a>
+              <a class="hero-link" href="#projects">Portfolio</a>
+            </div>
+          </div>
+          <img class="hero-portrait" src="vedant-patil.jpeg" alt="Vedant Patil" width="960" height="1280">
+        </div>
+      </section>
+      <article class="profile" aria-labelledby="profile-name">
+        <div class="details">
+          <span class="level">Fresher / Entry-Level</span>
+          <span class="availability">Open to entry-level technical opportunities</span>
+        </div>
+        <nav class="contact-links" aria-label="Contact links">
+          <a href="mailto:vedantpatil0692004@gmail.com">vedantpatil0692004@gmail.com</a>
+          <a href="https://www.linkedin.com/in/vedantpatil12345/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="visually-hidden">(opens in a new tab)</span></a>
+        </nav>
+        <section class="profile-section" id="about" aria-labelledby="about-title">
+          <h2 id="about-title">About</h2>
+          <p class="intro" id="profile-intro">A recent B.Tech graduate in Cloud Technology and Information Security interested in cloud infrastructure, cybersecurity, automation, and solving real-world technical problems.</p>
+        </section>
+        <section class="profile-section" aria-labelledby="skills-title">
+          <h2 id="skills-title">Technical skills</h2>
+          <ul class="tags" id="profile-skills">
+            <li class="tag">AWS Cloud Computing</li>
+            <li class="tag">Python Programming</li>
+            <li class="tag">Linux Administration</li>
+          </ul>
+        </section>
+        <div class="actions">
+          <button class="copy-button" id="copy-profile" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8" y="8" width="12" height="13" rx="2"/>
+              <path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/>
+            </svg>
+            Copy Profile
+          </button>
+          <span class="feedback" id="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <textarea id="manual-copy" aria-label="Profile text for manual copying" rows="6" readonly hidden></textarea>
+      </article>
+      <section class="portfolio-section" id="projects" aria-labelledby="projects-title">
+        <h2 class="section-title" id="projects-title">Featured Projects</h2>
+        <div class="project-grid">
+          <article class="project">
+            <h3>AI Resume Builder</h3>
+            <p class="project-description">A resume builder using the Gemini API and Firebase.</p>
+            <ul class="tags" aria-label="AI Resume Builder technologies">
+              <li class="tag">React</li>
+              <li class="tag">Next.js</li>
+              <li class="tag">Tailwind CSS</li>
+              <li class="tag">Gemini API</li>
+              <li class="tag">Firebase</li>
+            </ul>
+          </article>
+          <article class="project">
+            <h3>Krishi Sahayak – Smart Crop Advisory System</h3>
+            <p class="project-description">A smart crop advisory system built with Flutter and Dart.</p>
+            <ul class="tags" aria-label="Krishi Sahayak technologies">
+              <li class="tag">Flutter</li>
+              <li class="tag">Dart</li>
+              <li class="tag">Firebase</li>
+              <li class="tag">Riverpod</li>
+              <li class="tag">Gemini API</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+      <section class="portfolio-section" id="experience" aria-labelledby="experience-title">
+        <h2 class="section-title" id="experience-title">Internship Experience</h2>
+        <article class="experience">
+          <div class="experience-heading">
+            <h3>Frontend Engineer Intern – InstaPrepsAI</h3>
+            <span class="tag duration">One month</span>
+          </div>
+          <ul>
+            <li>Worked with React and Next.js.</li>
+            <li>Improved frontend UI components and fixed interface issues.</li>
+            <li>Integrated authentication APIs.</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script>
+    const root = document.documentElement;
+    const portfolioMenu = document.querySelector('.hero-menu');
+    portfolioMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => { portfolioMenu.open = false; });
+    });
+    portfolioMenu.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && portfolioMenu.open) {
+        portfolioMenu.open = false;
+        portfolioMenu.querySelector('summary').focus();
+      }
+    });
+    const themeToggles = document.querySelectorAll('.theme-toggle');
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    const themeKey = 'vedant-profile-theme';
+    let themeChosen = false;
+    try { themeChosen = Boolean(localStorage.getItem(themeKey) === 'light' || localStorage.getItem(themeKey) === 'dark'); }
+    catch (_) { /* A blocked storage API still allows an in-page choice. */ }
+
+    function updateThemeControl() {
+      themeToggles.forEach(toggle => {
+        toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+      });
+    }
+    function toggleTheme() {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      themeChosen = true;
+      try { localStorage.setItem(themeKey, root.dataset.theme); }
+      catch (_) { /* Keep the selection for this visit. */ }
+      updateThemeControl();
+    }
+    themeToggles.forEach(toggle => toggle.addEventListener('click', toggleTheme));
+    systemTheme.addEventListener('change', event => {
+      if (!themeChosen) {
+        root.dataset.theme = event.matches ? 'dark' : 'light';
+        updateThemeControl();
+      }
+    });
+    updateThemeControl();
+
+    const copyButton = document.getElementById('copy-profile');
+    const copyStatus = document.getElementById('copy-status');
+    const manualCopy = document.getElementById('manual-copy');
+    let feedbackTimer;
+    function profileText() {
+      const text = id => document.getElementById(id).textContent.trim();
+      const skills = Array.from(document.querySelectorAll('#profile-skills li'), item => item.textContent.trim());
+      return [text('profile-name'), text('profile-role'), text('profile-intro'), 'Skills: ' + skills.join(', ')].join('\n');
+    }
+    copyButton.addEventListener('click', async () => {
+      clearTimeout(feedbackTimer);
+      copyStatus.textContent = '';
+      manualCopy.hidden = true;
+      const content = profileText();
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(content);
+        copyStatus.textContent = 'Profile copied successfully!';
+        feedbackTimer = setTimeout(() => { copyStatus.textContent = ''; }, 3000);
+      } catch (_) {
+        copyStatus.textContent = 'Clipboard unavailable. Copy the selected text below.';
+        manualCopy.value = content;
+        manualCopy.hidden = false;
+        manualCopy.focus();
+        manualCopy.select();
+      }
+    });
+  </script>
+</body>
+</html>
